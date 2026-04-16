@@ -1,0 +1,23 @@
+name = "sistema-vendas-worker"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[env.production]
+routes = [
+  { pattern = "https://api.seu-dominio.com/*", zone_name = "seu-dominio.com" }
+]
+
+[[env.development.kv_namespaces]]
+binding = "CACHE"
+id = "seu-namespace-id"
+
+# Variáveis de ambiente
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[env.development]
+vars = { ENVIRONMENT = "development" }
+
+# Segredos (use `wrangler secret put` para configurar)
+# wrangler secret put SUPABASE_URL --env production
+# wrangler secret put SUPABASE_API_KEY --env production
